@@ -108,15 +108,19 @@ export function Header() {
           })}
         </nav>
 
-        {/* Right Actions: PWA install button + Theme Toggle + Mobile button */}
+        {/* Right Actions */}
         <div className="flex items-center gap-2">
-          <PwaInstallButton />
+          {/* Desktop Only PWA Button (Hidden on Mobile) */}
+          <div className="hidden md:flex items-center">
+            <PwaInstallButton variant="header" />
+          </div>
+
           <ThemeToggle />
 
           {/* Mobile Menu Trigger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden p-2.5 rounded-xl bg-slate-100/80 hover:bg-slate-200/80 dark:bg-slate-800/60 dark:hover:bg-slate-700/60 border border-slate-200/60 dark:border-slate-700/50 text-slate-700 dark:text-slate-200"
+            className="xl:hidden p-2.5 rounded-xl bg-slate-100/80 hover:bg-slate-200/80 dark:bg-slate-800/60 dark:hover:bg-slate-700/60 border border-slate-200/60 dark:border-slate-700/50 text-slate-700 dark:text-slate-200 transition-transform active:scale-95"
             aria-label="Abrir Menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -126,27 +130,37 @@ export function Header() {
 
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="xl:hidden border-t border-slate-200/60 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl px-4 py-4 space-y-2 shadow-2xl animate-in slide-in-from-top-2">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const isActive = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={cn(
-                  "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all",
-                  isActive
-                    ? "bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border border-sky-200/50 dark:border-sky-800/50"
-                    : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900"
-                )}
-              >
-                <Icon className={cn("w-5 h-5", isActive ? "text-sky-500" : "text-slate-400")} />
-                <span>{item.name}</span>
-              </Link>
-            );
-          })}
+        <div className="xl:hidden border-t border-slate-200/60 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl px-4 py-4 space-y-3 shadow-2xl animate-in slide-in-from-top-2">
+          <div className="space-y-1.5">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all",
+                    isActive
+                      ? "bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border border-sky-200/50 dark:border-sky-800/50"
+                      : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900"
+                  )}
+                >
+                  <Icon className={cn("w-5 h-5", isActive ? "text-sky-500" : "text-slate-400")} />
+                  <span>{item.name}</span>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* PWA Button inside mobile menu */}
+          <div className="pt-2 border-t border-slate-200/60 dark:border-slate-800/80">
+            <PwaInstallButton
+              variant="menu"
+              className="w-full"
+            />
+          </div>
         </div>
       )}
     </header>
